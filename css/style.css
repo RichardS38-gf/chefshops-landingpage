@@ -1573,14 +1573,17 @@ body.popup-offen { overflow: hidden; }
 .entwurf p { margin-inline: auto; }
 .entwurf p + p { margin-top: 1rem; }
 
+/* Der Kalender steht ohne Karte und ohne Rahmen da. Der Rand,
+   den Browser einem iframe von sich aus geben, wird hier
+   ausdruecklich entfernt. */
 .kalender {
   margin-top: clamp(2rem, 4vw, 3rem);
   border-radius: var(--radius-karte);
   overflow: hidden;
-  box-shadow: var(--schatten-karte);
-  background: var(--bon-papier);
+  background: transparent;
   min-height: 700px;
 }
+.kalender iframe { border: 0; outline: none; display: block; }
 .nachbuchung { margin-top: clamp(2rem, 4vw, 3rem); text-align: center; max-width: 44rem; margin-inline: auto; }
 .nachbuchung a { color: var(--tomate); text-decoration: underline; text-underline-offset: 3px; }
 
