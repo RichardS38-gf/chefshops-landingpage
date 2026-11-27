@@ -652,12 +652,20 @@ em { font-style: italic; }
 .gedanke::before { top: -10px; transform: scaleY(-1); }
 .gedanke::after { bottom: -10px; }
 
-/* Gestrichelte Linie ueber dem Text, wie die Kopflinie auf einem
-   Bestellbon. */
-.gedanke p {
-  border-top: 2px dashed rgba(42, 30, 22, .18);
-  padding-top: 1.2rem;
+/* Schlagwort als Bonkopf, darunter die gestrichelte Linie. */
+.gedanke__kopf {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--tomate);
+  margin: 0 0 .9rem;
+  padding-bottom: .9rem;
+  border-bottom: 2px dashed rgba(42, 30, 22, .18);
+  max-width: none;
 }
+.gedanke p + p { border-top: 0; padding-top: 0; }
 
 @media (min-width: 940px) {
   /* Der Abstand zwischen den Karten kommt aus der Rasterluecke,
