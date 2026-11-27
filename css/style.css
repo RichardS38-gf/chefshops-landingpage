@@ -1031,6 +1031,12 @@ em { font-style: italic; }
 /* Die Absaetze laufen so breit wie der Text im Kopfblock, damit
    die Spalte einen durchgehenden Satzspiegel hat. */
 .wir__text .fliess { max-width: 48rem; }
+
+/* Hervorhebungen: auf der dunklen Flaeche reicht Fettung allein
+   nicht, weil der Fliesstext selbst schon hell ist. Butter hebt
+   sich klar ab, ohne mit dem Tomatenrot der Akzente zu
+   konkurrieren. */
+.wir__text b { color: var(--butter); font-weight: 700; }
 .wir__bild { display: flex; justify-content: center; }
 
 .unterschied {
