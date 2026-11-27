@@ -1,0 +1,1608 @@
+/* ============================================================
+   CHEFSHOPS LANDINGPAGE — style.css
+
+   Uebernimmt das Designsystem von chefshops.de: Tokens, Fonts,
+   Sticker, Stempel, Marker, Browserrahmen, Polaroid, abgerissene
+   Papierkanten. Die Landingpage soll aussehen wie dieselbe Marke,
+   nur mit anderem Ziel.
+
+   Schreibregel der Marke: keine Gedankenstriche in der Copy.
+   ============================================================ */
+
+/* ---------- 1. FONTS ---------- */
+
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('../fonts/fraunces-variable.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; font-display: swap;
+  src: url('../fonts/fraunces-variable-italic.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('../fonts/instrument-sans-400.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('../fonts/instrument-sans-500.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('../fonts/instrument-sans-600.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('../fonts/caveat-500.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('../fonts/caveat-700.woff2') format('woff2'); }
+
+/* ---------- 2. TOKENS (identisch zur Hauptseite) ---------- */
+
+:root {
+  --creme: #FAF4EA;
+  --creme-tief: #F1E7D6;
+  --espresso: #2A1E16;
+  --espresso-70: rgba(42, 30, 22, .72);
+  --tomate: #E8503A;
+  --tomate-dunkel: #C93A26;
+  --butter: #F5C64F;
+  --pistazie: #7C9A55;
+  --rosa: #F2A9BC;
+  --himmel: #9CC8E8;
+  --bon-papier: #FFFDF7;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+
+  --radius-karte: 20px;
+  --radius-pille: 999px;
+  --schatten-karte: 0 10px 40px rgba(42, 30, 22, .10);
+  --schatten-sticker: 0 4px 14px rgba(42, 30, 22, .14);
+
+  --max-breite: 1200px;
+  --sektion-abstand: clamp(5rem, 11vw, 8.5rem);
+  --nav-hoehe: 72px;
+}
+
+/* ---------- 3. RESET ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  background: var(--creme);
+  color: var(--espresso);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img, picture, video, svg, canvas { display: block; max-width: 100%; height: auto; }
+button, input, textarea, select { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+ul[class], ol[class] { list-style: none; padding: 0; }
+
+:focus-visible { outline: 3px solid var(--tomate); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- 4. TYPO ---------- */
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 7.5vw, 5.5rem);
+  line-height: .98;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+h2, .h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+h3, .h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+p { max-width: 62ch; }
+.fliess { color: var(--espresso-70); font-size: clamp(1.05rem, 1.6vw, 1.2rem); }
+.klein { font-size: .9rem; }
+strong, b { font-weight: 600; }
+em { font-style: italic; }
+
+/* ---------- 5. LAYOUT ---------- */
+
+.container {
+  width: 100%;
+  max-width: var(--max-breite);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+}
+.sektion { padding-block: var(--sektion-abstand); }
+.sektion--tief { background: var(--creme-tief); }
+.sektion--dunkel { background: var(--espresso); color: var(--creme); }
+.sektion--dunkel .fliess { color: rgba(250, 244, 234, .8); }
+.sektion--dunkel h2, .sektion--dunkel h3 { color: var(--creme); }
+
+.kopfblock { max-width: 50rem; margin-bottom: clamp(2.5rem, 5vw, 3.75rem); }
+.kopfblock h2 { margin-top: 0; }
+.kopfblock .fliess { margin-top: 1.1rem; max-width: 48rem; }
+.kopfblock--mitte { margin-inline: auto; text-align: center; }
+.kopfblock--mitte .fliess { margin-inline: auto; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* Abgerissene Papierkante zwischen zwei Flaechen. Die beiden SVG
+   kommen aus der Hauptseite. */
+.riss-oben, .riss-unten { position: relative; }
+.riss-oben::before,
+.riss-unten::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 22px;
+  background-repeat: no-repeat;
+  background-size: 100% 22px;
+  pointer-events: none;
+  z-index: 2;
+}
+.riss-oben::before { top: -1px; background-image: url("../assets/img/torn-top.svg"); }
+.riss-unten::after { bottom: -1px; background-image: url("../assets/img/torn-bottom.svg"); }
+
+/* ---------- 6. STICKER, STEMPEL, MARKER, NOTIZ ---------- */
+
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  padding: .45em .9em;
+  border-radius: var(--radius-pille);
+  background: var(--butter);
+  color: var(--espresso);
+  font-weight: 600;
+  font-size: .95rem;
+  line-height: 1;
+  box-shadow: var(--schatten-sticker);
+  transform: rotate(-4deg);
+  white-space: nowrap;
+}
+.sticker--rosa    { background: var(--rosa); }
+.sticker--himmel  { background: var(--himmel); }
+.sticker--pistazie{ background: var(--pistazie); color: #fff; }
+.sticker--hand    { font-family: var(--font-hand); font-weight: 700; font-size: 1.3rem; }
+.sticker--re      { transform: rotate(4deg); }
+
+.stempel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .5em 1.1em;
+  border: 2.5px solid var(--tomate);
+  border-radius: 8px;
+  color: var(--tomate);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-size: .95rem;
+  background: var(--creme);
+  transform: rotate(-6deg);
+}
+
+/* Marker: ein Butter-Balken hinter dem Text. Als Hintergrund
+   statt als Kasten, damit er ueber Zeilenumbrueche hinweg sauber
+   mitlaeuft. box-decoration-break setzt ihn auf jeder Zeile neu
+   an, sonst reisst er beim Umbruch. */
+.marker {
+  background-image: linear-gradient(
+    transparent 58%,
+    var(--butter) 58%,
+    var(--butter) 92%,
+    transparent 92%);
+  background-repeat: no-repeat;
+  background-size: 0 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: .1em;
+  transition: background-size .7s ease;
+}
+.marker.is-gezogen { background-size: 100% 100%; }
+
+.notiz {
+  font-family: var(--font-hand);
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--espresso-70);
+}
+.sektion--dunkel .notiz { color: rgba(250, 244, 234, .8); }
+
+/* ---------- 7. BUTTONS ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  padding: .85em 1.6em;
+  border-radius: var(--radius-pille);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  cursor: pointer;
+  border: 2px solid transparent;
+  text-align: center;
+  transition: transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.btn-primary { background: var(--tomate); color: #fff; }
+.btn-primary:hover { background: var(--tomate-dunkel); transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: var(--espresso); border-color: rgba(42, 30, 22, .22); }
+.btn-ghost:hover { border-color: var(--espresso); transform: translateY(-2px); }
+.btn--gross { padding: 1.05em 2em; font-size: 1.1rem; }
+
+/* Der Haupt-CTA wiederholt sich. Ein ruhiger Schein darunter
+   hebt ihn, ohne zu blinken. */
+.cta-block { margin-top: clamp(2rem, 4vw, 3rem); }
+.cta-block .btn-primary { box-shadow: 0 10px 34px rgba(232, 80, 58, .32); }
+.cta-block__unter {
+  margin-top: .9rem;
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  color: var(--espresso-70);
+}
+.sektion--dunkel .cta-block__unter { color: rgba(250, 244, 234, .8); }
+
+/* ---------- 8. NAVIGATION ---------- */
+
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: var(--nav-hoehe);
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color .3s ease, border-color .3s ease, backdrop-filter .3s ease;
+}
+.nav.is-scrolled {
+  background: rgba(250, 244, 234, .9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom-color: rgba(42, 30, 22, .08);
+}
+.nav__inner {
+  width: 100%;
+  max-width: var(--max-breite);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+/* Ueber dem hellen Hero ist die Nav transparent und dunkel
+   beschriftet, es braucht also keine Sonderregel mehr. */
+
+.logo { --s: 1.55rem; display: inline-flex; align-items: center; gap: calc(var(--s) * .3); line-height: 1; }
+.logo__icon { height: calc(var(--s) * 1.62); width: auto; display: block; transform: translateY(calc(var(--s) * -0.02)); }
+.logo__wort { font-family: var(--font-display); font-weight: 800; line-height: .95; font-size: var(--s); letter-spacing: -.02em; }
+.logo__wort .marke__shops { color: var(--tomate); }
+.logo--fuss { --s: 2rem; }
+.logo--fuss .logo__wort { color: var(--creme); }
+.logo--fuss .logo__icon { filter: drop-shadow(0 0 16px rgba(250,244,234,.22)); }
+
+@media (max-width: 520px) {
+  .nav .btn { padding: .7em 1.1em; font-size: .92rem; }
+  .logo { --s: 1.25rem; }
+}
+
+/* ---------- 9. HERO (Variante B: Kassenbon) ----------
+   Kein Hintergrundfoto. Links die Headline, rechts der Bon mit
+   der Zahl, die weh tut. Cremefarben wie die Hauptseite. */
+
+.hero {
+  position: relative;
+  padding-top: calc(var(--nav-hoehe) + clamp(2.5rem, 6vw, 5rem));
+  padding-bottom: clamp(3rem, 7vw, 5.5rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Warmer Lichtschein statt Bild. Rein dekorativ. */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -45%;
+  right: -10%;
+  width: min(900px, 110vw);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(245, 198, 79, .34), rgba(250, 244, 234, 0) 64%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Mittiger Kopf, darunter zwei Spalten. Breit gesetzt, damit
+   Headline und Fliesstext wenige Zeilen brauchen. */
+.hero__kopf { max-width: 60rem; margin-inline: auto; text-align: center; }
+
+.hero__gross {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  line-height: .96;
+  letter-spacing: -.03em;
+}
+.hero__gross .ton { color: var(--tomate); }
+
+/* Der Sticker sitzt rechts oben an der Headline, schraeg, und
+   ragt ueber die obere Kante hinaus. Der Anker ist die
+   Headline-Gruppe, die nur so breit ist wie die Schrift. */
+.hero__headgroup { position: relative; display: inline-block; }
+.hero__sticker {
+  position: absolute;
+  left: 100%;
+  top: -.6rem;
+  margin-left: -1.5rem;
+  transform: rotate(7deg);
+  z-index: 3;
+}
+
+.hero__aufloesung {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 3vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -.015em;
+  margin-top: .5rem;
+}
+
+/* Auf schmalen Schirmen waere der Sticker aus dem Bild. Dort
+   steht er unter der Headline. */
+@media (max-width: 1080px) {
+  .hero__sticker { position: static; display: inline-flex; margin: .9rem 0 0; }
+}
+
+.hero__sub { margin: 1.5rem auto 0; max-width: 72ch; }
+.hero__cta { margin-top: 1.9rem; display: flex; justify-content: center; }
+
+@media (max-width: 520px) {
+  .hero__cta .btn { width: 100%; }
+}
+
+/* Darunter: links die Vorteile, rechts die Videovorschau. */
+.hero__split {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+@media (min-width: 900px) { .hero__split { grid-template-columns: .88fr 1.12fr; } }
+
+/* Einflug beim Laden */
+.ein { opacity: 0; transform: translateY(26px); }
+.ist-da .ein { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s ease; }
+.ist-da .ein--1 { transition-delay: .05s; }
+.ist-da .ein--2 { transition-delay: .18s; }
+.ist-da .ein--3 { transition-delay: .32s; }
+.ist-da .ein--4 { transition-delay: .46s; }
+.ist-da .ein--5 { transition-delay: .6s; }
+
+/* ---------- 10. VIDEOVORSCHAU ---------- */
+
+.vorteile { display: grid; gap: 1.25rem; }
+.vorteil { display: grid; grid-template-columns: auto 1fr; gap: .95rem; align-items: start; }
+.vorteil__haken {
+  width: 30px; height: 30px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pistazie);
+  display: grid;
+  place-items: center;
+  margin-top: .1rem;
+  box-shadow: 0 4px 12px rgba(124, 154, 85, .35);
+}
+.vorteil__haken svg { width: 16px; height: 16px; }
+.vorteil__haken path { stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.vorteil p { margin: 0; color: var(--espresso-70); max-width: none; }
+.vorteil b { color: var(--espresso); }
+
+/* Die Vorschau sitzt im Browserrahmen, wie die Mockups der
+   Hauptseite. Klick oeffnet das Formular. */
+.vorschau {
+  position: relative;
+  width: 100%;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  display: block;
+  border-radius: var(--radius-karte);
+  overflow: hidden;
+  box-shadow: 0 18px 60px rgba(42, 30, 22, .22);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.vorschau:hover { transform: translateY(-5px); box-shadow: 0 26px 70px rgba(42, 30, 22, .3); }
+.vorschau__rahmen { background: #fff; }
+.vorschau__view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--espresso); }
+.vorschau__view img { width: 100%; height: 100%; object-fit: cover; opacity: .66; }
+.vorschau__view::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(42,30,22,.15), rgba(42,30,22,.8));
+}
+
+/* Platzhalter, solange es kein Vorschaubild gibt: ruhige graue
+   Flaeche statt Foto. Der Verlauf faellt dann weg, sonst saeuft
+   der Titel ab. */
+.vorschau__view--leer { background: #B4B2A9; }
+.vorschau__view--leer::after { background: linear-gradient(180deg, rgba(42,30,22,0), rgba(42,30,22,.55)); }
+.vorschau__titel {
+  position: absolute;
+  left: clamp(1.1rem, 3vw, 1.9rem);
+  right: clamp(1.1rem, 3vw, 1.9rem);
+  bottom: clamp(1.1rem, 3vw, 1.6rem);
+  z-index: 2;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 2.1vw, 1.6rem);
+  line-height: 1.15;
+  color: #fff;
+  text-align: left;
+}
+.vorschau__play {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(66px, 9vw, 92px);
+  height: clamp(66px, 9vw, 92px);
+  border-radius: 50%;
+  background: var(--tomate);
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  box-shadow: 0 12px 34px rgba(42, 30, 22, .45);
+  transition: transform .25s ease;
+}
+.vorschau:hover .vorschau__play { transform: translate(-50%, -50%) scale(1.07); }
+.vorschau__play svg { width: 34%; height: 34%; fill: #fff; margin-left: 8%; }
+.vorschau__play::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 2px solid rgba(232, 80, 58, .6);
+  animation: puls 2.6s ease-out infinite;
+}
+@keyframes puls {
+  0%   { transform: scale(.9); opacity: .9; }
+  70%  { transform: scale(1.3); opacity: 0; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+.vorschau__sticker { position: absolute; top: -.8rem; left: 1.2rem; z-index: 3; }
+
+/* ---------- 11. BROWSERRAHMEN UND POLAROID (aus der Marke) ---------- */
+
+.browserframe { width: 100%; height: 100%; display: flex; flex-direction: column; background: #fff; }
+.browserframe__bar {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 10px;
+  background: #EFE9DE;
+  border-bottom: 1px solid rgba(42,30,22,.08);
+  flex: 0 0 auto;
+}
+.browserframe__bar span { width: 9px; height: 9px; border-radius: 50%; background: #D8CFBE; }
+.browserframe__bar span:nth-child(1) { background: var(--tomate); opacity: .7; }
+.browserframe__bar span:nth-child(2) { background: var(--butter); }
+.browserframe__bar span:nth-child(3) { background: var(--pistazie); opacity: .7; }
+.browserframe__view { flex: 1; overflow: hidden; }
+.browserframe__view img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+.polaroid {
+  background: #fff;
+  padding: .8rem .8rem 1.4rem;
+  border-radius: 4px;
+  box-shadow: 0 18px 44px rgba(0,0,0,.3);
+  transform: rotate(-2.5deg);
+  max-width: 300px;
+}
+.polaroid img { width: 100%; border-radius: 2px; aspect-ratio: 3/4; object-fit: cover; }
+.polaroid figcaption {
+  margin-top: .7rem;
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  text-align: center;
+  color: var(--espresso-70);
+}
+
+/* ---------- 12. DREI SCHRITTE (dunkel, Symbole auf einer Linie) ----------
+   Keine Karten. Drei Symbole auf einer gestrichelten Linie, die
+   sich beim Scrollen nacheinander fuellen. */
+
+.schrittreihe { position: relative; display: grid; gap: clamp(2.5rem, 5vw, 3rem); }
+@media (min-width: 820px) { .schrittreihe { grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); } }
+
+/* Die Linie verbindet die drei Symbole. Sie liegt hinter ihnen
+   und laeuft nur zwischen dem ersten und letzten Kreis, deshalb
+   die Einrueckung um ein Sechstel der Breite. */
+.schrittreihe::before {
+  content: "";
+  position: absolute;
+  left: 16.6%; right: 16.6%;
+  top: 31px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, rgba(250, 244, 234, .3) 0 7px, transparent 7px 14px);
+}
+@media (max-width: 819px) {
+  .schrittreihe::before {
+    left: 31px; right: auto;
+    top: 2rem; bottom: 2rem; height: auto; width: 2px;
+    background: repeating-linear-gradient(180deg, rgba(250, 244, 234, .3) 0 7px, transparent 7px 14px);
+  }
+}
+
+.schritt { position: relative; text-align: center; }
+@media (max-width: 819px) {
+  .schritt { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; text-align: left; align-items: start; }
+}
+
+.schritt__kreis {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--tomate);
+  background: var(--espresso);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1.2rem;
+  position: relative;
+  z-index: 1;
+  transition: background-color .5s ease, transform .5s ease, box-shadow .5s ease;
+}
+@media (max-width: 819px) { .schritt__kreis { margin: 0; width: 56px; height: 56px; } }
+
+.schritt__kreis svg { width: 28px; height: 28px; }
+.schritt__kreis path, .schritt__kreis circle, .schritt__kreis rect {
+  stroke: var(--tomate);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  transition: stroke .5s ease;
+}
+
+/* Gefuellter Zustand. js/main.js laesst die drei Symbole im
+   Wechsel aufleuchten, solange die Sektion sichtbar ist. */
+.schritt--aktiv .schritt__kreis {
+  background: var(--tomate);
+  transform: scale(1.08);
+  box-shadow: 0 10px 28px rgba(232, 80, 58, .4);
+}
+.schritt--aktiv .schritt__kreis path,
+.schritt--aktiv .schritt__kreis circle,
+.schritt--aktiv .schritt__kreis rect { stroke: #fff; }
+
+.schritt__nr {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--tomate);
+  display: block;
+  margin-bottom: .3rem;
+}
+.schritt h3 { margin-bottom: .6rem; }
+.schritt p { color: rgba(250, 244, 234, .78); margin: 0; max-width: 34ch; margin-inline: auto; }
+@media (max-width: 819px) { .schritt p { margin-inline: 0; } }
+
+/* ---------- 13. GEDANKEN (Kartenstapel beim Scrollen) ----------
+   Links der Text, rechts die Karten. Jede Karte klebt beim
+   Scrollen ein Stueck tiefer als die davor, dadurch legt sich
+   die naechste darueber und die Oberkanten bleiben sichtbar.
+   Die leichte Drehung macht den Stapel lebendig. */
+
+.pinnwand { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
+@media (min-width: 940px) { .pinnwand { grid-template-columns: 1fr 1fr; } }
+
+/* Der Textblock bekommt eine bildschirmhohe, klebende Spalte und
+   steht darin mittig. Das ist das verlaessliche Muster: die
+   Spalte klebt von der ersten Zeile an, der Text sitzt immer auf
+   halber Hoehe. Ein zentriertes Rasterelement waere hier falsch,
+   weil es auch die Kartenspalte verschieben wuerde. */
+@media (min-width: 940px) {
+  .pinnwand__text {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+.pinnwand__text h2 { margin-bottom: 1.5rem; }
+.pinnwand__fazit { max-width: 38ch; }
+.pinnwand__fazit + .pinnwand__fazit { margin-top: 1rem; }
+
+.stapel { display: grid; gap: 0; }
+
+/* Die Karten sehen aus wie Bonpapier: gezackte Kanten oben und
+   unten, gestrichelte Trennlinie, handgeschriebener Text. */
+.gedanke {
+  position: relative;
+  background: var(--bon-papier);
+  padding: clamp(1.7rem, 3vw, 2.2rem);
+  box-shadow: 0 12px 38px rgba(42, 30, 22, .18);
+  font-family: var(--font-hand);
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  line-height: 1.3;
+  color: var(--espresso);
+}
+.gedanke p { max-width: none; margin: 0; }
+
+.gedanke::before, .gedanke::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 11px;
+  background:
+    repeating-linear-gradient(135deg, var(--bon-papier) 0 9px, transparent 9px 18px),
+    repeating-linear-gradient(45deg, var(--bon-papier) 0 9px, transparent 9px 18px);
+}
+.gedanke::before { top: -10px; transform: scaleY(-1); }
+.gedanke::after { bottom: -10px; }
+
+/* Gestrichelte Linie ueber dem Text, wie die Kopflinie auf einem
+   Bestellbon. */
+.gedanke p {
+  border-top: 2px dashed rgba(42, 30, 22, .18);
+  padding-top: 1.2rem;
+}
+
+@media (min-width: 940px) {
+  /* Der Abstand zwischen den Karten kommt aus der Rasterluecke,
+     NICHT aus margin-bottom. Grund: ein klebendes Element loest
+     sich, sobald sein eigener unterer Aussenabstand den Container
+     erreicht. Mit margin-bottom haetten die vorderen Karten
+     frueher losgelassen als die letzte und waeren nach oben
+     weggeschoben worden, waehrend die letzte noch hereinkam.
+     Eine Rasterluecke zaehlt dort nicht mit, also loesen sich
+     alle Karten erst gemeinsam am Ende. */
+  .stapel {
+    gap: 48vh;
+    padding-top: 30vh;
+    padding-bottom: 60vh;
+  }
+
+  .gedanke { position: sticky; margin-bottom: 0; }
+
+  /* Alle halten auf halber Hoehe an, jede 15 px tiefer als die
+     vorige, und stehen eine Stufe hoeher im Stapel. */
+  .gedanke:nth-child(1) { top: calc(50vh - 8rem);        z-index: 1; transform: rotate(-1.6deg); }
+  .gedanke:nth-child(2) { top: calc(50vh - 8rem + 15px); z-index: 2; transform: rotate(1.2deg); }
+  .gedanke:nth-child(3) { top: calc(50vh - 8rem + 30px); z-index: 3; transform: rotate(-.8deg); }
+  .gedanke:nth-child(4) { top: calc(50vh - 8rem + 45px); z-index: 4; transform: rotate(1.7deg); }
+  .gedanke:nth-child(5) { top: calc(50vh - 8rem + 60px); z-index: 5; transform: rotate(-1.2deg); }
+  .gedanke:nth-child(6) { top: calc(50vh - 8rem + 75px); z-index: 6; transform: rotate(.9deg); }
+  .gedanke:nth-child(7) { top: calc(50vh - 8rem + 90px); z-index: 7; transform: rotate(-1.9deg); }
+}
+
+/* Auf schmalen Schirmen kein Stapel: dort stehen die Karten
+   schlicht untereinander, sonst bleibt nichts lesbar. */
+@media (max-width: 939px) {
+  .stapel { gap: 1.2rem; }
+  .gedanke:nth-child(odd) { transform: rotate(-1.2deg); }
+  .gedanke:nth-child(even) { transform: rotate(1.2deg); }
+}
+
+/* ---------- 14. STELL DIR VOR (festgehaltene Sektion) ----------
+   Die Bahn ist hoch, die Buehne darin klebt bildschirmhoch. So
+   bleibt die Sektion stehen, waehrend gescrollt wird, und
+   js/main.js schaltet dabei die Zeilen und spaeter die Phase um. */
+
+.vorstell { background: var(--creme-tief); }
+.vorstell__bahn { height: 420vh; }
+.vorstell__buehne {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.vorstell__grid { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; width: 100%; }
+@media (min-width: 900px) { .vorstell__grid { grid-template-columns: .85fr 1.15fr; } }
+
+.vorstell__bild {
+  margin: 0;
+  border-radius: var(--radius-karte);
+  background: #B4B2A9;
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--schatten-karte);
+  overflow: hidden;
+}
+.vorstell__bild img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 899px) { .vorstell__bild { aspect-ratio: 16 / 10; } }
+
+/* Beide Phasen liegen im selben Feld uebereinander, damit die
+   zweite genau dort erscheint, wo die Zeilen standen. Beide
+   stehen mittig, sonst klebt die kuerzere Phase oben, weil das
+   Feld so hoch ist wie die laengere. */
+.vorstell__inhalt { display: grid; align-items: center; }
+.vorstell__phase {
+  grid-area: 1 / 1;
+  align-self: center;
+  transition: opacity .5s ease, transform .5s ease;
+}
+.vorstell__phase--zwei { opacity: 0; transform: translateY(20px); pointer-events: none; }
+
+.vorstell.ist-phase2 .vorstell__phase--eins { opacity: 0; transform: translateY(-20px); pointer-events: none; }
+.vorstell.ist-phase2 .vorstell__phase--zwei { opacity: 1; transform: none; pointer-events: auto; }
+
+/* Das Bild bleibt in beiden Phasen stehen. Rechts davon wird
+   nur der Inhalt getauscht. */
+
+.vorstell h2 { margin-bottom: 1.6rem; }
+.vorstell__phase--zwei .fliess { margin-bottom: 2rem; max-width: 52ch; }
+
+/* Die Zeilen haken sich nacheinander ab. */
+.vorliste { display: grid; gap: 1.1rem; }
+.vorzeile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .95rem;
+  align-items: start;
+  font-size: clamp(1.05rem, 1.7vw, 1.2rem);
+  line-height: 1.45;
+  color: var(--espresso-70);
+  opacity: .22;
+  transform: translateX(-10px);
+  transition: opacity .45s ease, transform .45s ease, color .45s ease;
+}
+.vorzeile__haken {
+  width: 28px; height: 28px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid rgba(42, 30, 22, .25);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  margin-top: .15rem;
+  transition: background-color .45s ease, border-color .45s ease, box-shadow .45s ease;
+}
+.vorzeile__haken svg { width: 15px; height: 15px; }
+.vorzeile__haken path {
+  stroke: rgba(42, 30, 22, .25);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  transition: stroke .45s ease;
+}
+
+.vorzeile.ist-da { opacity: 1; transform: none; color: var(--espresso); }
+.vorzeile.ist-da .vorzeile__haken {
+  background: var(--pistazie);
+  border-color: var(--pistazie);
+  box-shadow: 0 5px 14px rgba(124, 154, 85, .35);
+}
+.vorzeile.ist-da .vorzeile__haken path { stroke: #fff; }
+
+/* Ohne feste Hoehe und ohne Schaltung: alles sichtbar
+   untereinander. Gilt auf schmalen Schirmen und bei reduzierter
+   Bewegung. */
+@media (max-width: 899px) {
+  .vorstell__bahn { height: auto; }
+  .vorstell__buehne { position: static; height: auto; padding-block: var(--sektion-abstand); }
+  .vorstell__inhalt { display: block; }
+  .vorstell__phase { grid-area: auto; opacity: 1; transform: none; pointer-events: auto; }
+  .vorstell__phase--zwei { margin-top: 3rem; }
+  .vorzeile { opacity: 1; transform: none; color: var(--espresso); }
+  .vorzeile__haken { background: var(--pistazie); border-color: var(--pistazie); }
+  .vorzeile__haken path { stroke: #fff; }
+}
+
+.gegenueber { display: grid; gap: 1.25rem; }
+
+/* Im Vergleich der zweiten Phase steht Vorher ueber Nachher,
+   beide neben dem Bild. Damit sie in die Bildschirmhoehe passen,
+   liegen Titel und Punkte innerhalb einer Zeile nebeneinander
+   statt gestapelt. */
+@media (min-width: 900px) {
+  .vorstell__phase--zwei .gegenueber { grid-template-columns: 1fr; gap: 1rem; }
+  .vorstell__phase--zwei .spalte {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.2rem 1.5rem;
+  }
+  .vorstell__phase--zwei .spalte__titel { margin-bottom: 0; font-size: 1.25rem; }
+  .vorstell__phase--zwei .spalte ul { grid-template-columns: 1fr; gap: .5rem; }
+  .vorstell__phase--zwei .spalte li { font-size: .98rem; }
+  .vorstell__phase--zwei .fliess { margin-bottom: 1.5rem; }
+  .vorstell__phase--zwei h2 { margin-bottom: 1.1rem; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+}
+@media (min-width: 820px) { .gegenueber { grid-template-columns: 1fr 1fr; gap: 1.5rem; } }
+
+.spalte { border-radius: var(--radius-karte); padding: clamp(1.6rem, 3vw, 2.2rem); position: relative; }
+.spalte--vorher { background: rgba(42, 30, 22, .06); }
+.spalte--nachher { background: var(--bon-papier); box-shadow: var(--schatten-karte); }
+.spalte__titel { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; margin-bottom: 1.2rem; }
+.spalte--vorher .spalte__titel { color: var(--espresso-70); }
+.spalte--nachher .spalte__titel { color: var(--pistazie); }
+.spalte ul { display: grid; gap: .95rem; }
+.spalte li { position: relative; padding-left: 1.9rem; color: var(--espresso-70); }
+.spalte--vorher li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: .65em;
+  width: .95rem; height: 2px;
+  background: rgba(42, 30, 22, .35);
+}
+.spalte--nachher li::before {
+  content: "";
+  position: absolute;
+  left: .2rem; top: .3em;
+  width: .5rem; height: .9rem;
+  border-right: 2.5px solid var(--pistazie);
+  border-bottom: 2.5px solid var(--pistazie);
+  transform: rotate(42deg);
+}
+.spalte--nachher li { color: var(--espresso); }
+.spalte__sticker { position: absolute; top: -.9rem; right: 1.2rem; }
+
+/* ---------- 15. LEISTUNGEN (Kacheln mit Umschalter) ----------
+   Fuenf Kacheln plus der Umschalter als sechste. Im Zustand
+   "in echt" kehren sich die Kacheln um: Tomate statt Papier,
+   weisse Symbole. */
+
+.umschalter {
+  display: inline-flex;
+  gap: .25rem;
+  padding: .3rem;
+  background: var(--creme-tief);
+  border-radius: var(--radius-pille);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+.umschalter__knopf {
+  border: none;
+  background: transparent;
+  color: var(--espresso-70);
+  font-weight: 600;
+  font-size: .95rem;
+  padding: .6em 1.3em;
+  border-radius: var(--radius-pille);
+  cursor: pointer;
+  transition: background-color .3s ease, color .3s ease;
+}
+.umschalter__knopf.is-aktiv { background: var(--espresso); color: var(--creme); }
+.leistung.ist-echt .umschalter__knopf.is-aktiv { background: var(--tomate); color: #fff; }
+
+/* Beide Saetze liegen uebereinander, damit die Hoehe nicht
+   springt und der Wechsel an Ort und Stelle passiert. */
+.kachelfeld { display: grid; }
+.kacheln {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: clamp(.9rem, 1.8vw, 1.25rem);
+  transition: opacity .4s ease, transform .4s ease;
+}
+@media (min-width: 760px) { .kacheln { grid-template-columns: repeat(3, 1fr); } }
+
+.kacheln--echt { opacity: 0; transform: translateY(14px); pointer-events: none; }
+.leistung.ist-echt .kacheln--papier { opacity: 0; transform: translateY(-14px); pointer-events: none; }
+.leistung.ist-echt .kacheln--echt { opacity: 1; transform: none; pointer-events: auto; }
+
+.kachel {
+  background: var(--bon-papier);
+  border-radius: var(--radius-karte);
+  padding: clamp(1.4rem, 2.6vw, 1.8rem);
+  box-shadow: var(--schatten-karte);
+  text-align: left;
+  transition: transform .3s ease, box-shadow .3s ease, background-color .4s ease;
+}
+.kachel:hover { transform: translateY(-4px); box-shadow: 0 18px 48px rgba(42, 30, 22, .16); }
+/* Die Kacheln im Zustand "auf dem Papier" tragen die Klasse auf
+   fuer das Einblenden. Deren Regel .auf.is-da setzt transform auf
+   none und hat dieselbe Staerke wie .kachel:hover, hebt den
+   Hover also auf. Diese Regel ist eine Stufe staerker und holt
+   ihn zurueck. */
+.kacheln .kachel:hover { transform: translateY(-4px); }
+.kachel b { display: block; margin-bottom: .35rem; font-size: 1.05rem; }
+.kachel p { margin: 0; color: var(--espresso-70); font-size: .98rem; max-width: none; }
+
+.kachel__symbol {
+  width: 46px; height: 46px;
+  border-radius: 14px;
+  background: rgba(232, 80, 58, .12);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+  transition: background-color .4s ease;
+}
+.kachel__symbol svg { width: 24px; height: 24px; }
+.kachel__symbol path, .kachel__symbol circle, .kachel__symbol rect {
+  stroke: var(--tomate);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  transition: stroke .4s ease;
+}
+
+/* Umgekehrter Zustand */
+.kacheln--echt .kachel { background: var(--tomate); box-shadow: 0 10px 34px rgba(232, 80, 58, .28); }
+.kacheln--echt .kachel:hover { box-shadow: 0 20px 52px rgba(232, 80, 58, .36); }
+.kacheln--echt .kachel b { color: #fff; }
+.kacheln--echt .kachel p { color: rgba(255, 255, 255, .88); }
+.kacheln--echt .kachel__symbol { background: rgba(255, 255, 255, .18); }
+.kacheln--echt .kachel__symbol path,
+.kacheln--echt .kachel__symbol circle,
+.kacheln--echt .kachel__symbol rect { stroke: #fff; }
+
+/* Die sechste Kachel ist der Umschalter. */
+.kachel--tausch {
+  background: var(--espresso);
+  color: var(--creme);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.25;
+  box-shadow: 0 10px 34px rgba(42, 30, 22, .24);
+}
+.kachel--tausch:hover { transform: translateY(-4px); }
+.kachel__pfeil {
+  font-size: 1.6rem;
+  color: var(--butter);
+  align-self: flex-end;
+  transition: transform .3s ease;
+}
+.kachel--tausch:hover .kachel__pfeil { transform: translateX(4px); }
+.kacheln--echt .kachel--tausch { background: var(--espresso); }
+.kacheln--echt .kachel--tausch:hover .kachel__pfeil { transform: translateX(-4px); }
+
+/* Der Satz trennt zwei Bloecke, deshalb Luft nach beiden
+   Seiten. Linksbuendig wie der uebrige Text. */
+.schlusssatz--trenner {
+  margin-block: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+/* Fehler darunter, als ruhiger Block in Tomate getoent. */
+.fehlerblock {
+  margin-top: 0;
+  background: rgba(232, 80, 58, .07);
+  border-radius: var(--radius-karte);
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+}
+.fehlerblock__titel {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 1.3rem;
+}
+.fehler { display: grid; gap: 1rem; max-width: none; }
+@media (min-width: 820px) { .fehler { grid-template-columns: 1fr 1fr; gap: 1rem 2.5rem; } }
+.fehler li { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: center; color: var(--espresso-70); }
+.kreuz {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(232, 80, 58, .16);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.kreuz svg { width: 12px; height: 12px; }
+.kreuz path { stroke: var(--tomate); stroke-width: 2.6; stroke-linecap: round; fill: none; }
+
+.schlusssatz {
+  margin-block: clamp(2.5rem, 5vw, 3.5rem);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+  line-height: 1.15;
+  max-width: 30ch;
+}
+.schlusssatz span { color: var(--tomate); display: block; }
+.sektion--dunkel .schlusssatz span { color: var(--butter); }
+.schlusssatz--mitte { margin-inline: auto; text-align: center; max-width: 34ch; }
+
+/* ---------- 16. WER WIR SIND ---------- */
+
+.wir { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
+@media (min-width: 940px) { .wir { grid-template-columns: 1fr .85fr; } }
+.wir__text p + p { margin-top: 1.1rem; }
+/* Die Absaetze laufen so breit wie der Text im Kopfblock, damit
+   die Spalte einen durchgehenden Satzspiegel hat. */
+.wir__text .fliess { max-width: 48rem; }
+.wir__bild { display: flex; justify-content: center; }
+
+.unterschied {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  background: rgba(250, 244, 234, .06);
+  border: 1px solid rgba(250, 244, 234, .14);
+  border-radius: var(--radius-karte);
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+}
+.unterschied__text { margin-top: .9rem; max-width: 52ch; }
+.unterschied ul { display: grid; gap: .9rem; margin-top: 1.6rem; }
+@media (min-width: 860px) { .unterschied ul { grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; } }
+
+/* Der Aufzaehlungspunkt, als eigenes Element statt als
+   Listenzeichen, damit er in Farbe und Groesse steuerbar ist. */
+.punkt {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--tomate);
+  margin-top: .5rem;
+  flex: none;
+}
+
+/* Jeder Punkt ist eine eigene kleine Flaeche und hebt sich beim
+   Zeigen an, wie die Kacheln weiter oben. */
+.unterschied li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .9rem;
+  align-items: start;
+  background: rgba(250, 244, 234, .05);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  transition: transform .3s ease, background-color .3s ease;
+}
+.unterschied li:hover { transform: translateY(-4px); background: rgba(250, 244, 234, .11); }
+.unterschied li:hover .punkt { background: var(--butter); transform: scale(1.25); }
+.unterschied p { margin: 0; max-width: none; color: rgba(250, 244, 234, .8); }
+.unterschied b { color: var(--creme); }
+.unterschied .punkt { background: var(--tomate); transition: background-color .3s ease, transform .3s ease; }
+
+/* ---------- 17. VERTRAUEN ----------
+   Links die vier Zusagen, rechts der Bon. Darunter die Zitate
+   und ein Abschlussband über die volle Breite. */
+
+.zusagen-grid { display: grid; gap: clamp(2rem, 4vw, 3rem); align-items: start; }
+@media (min-width: 900px) { .zusagen-grid { grid-template-columns: 1fr .78fr; } }
+
+.zusagen { display: grid; gap: .9rem; }
+
+.zusage {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .9rem;
+  align-items: start;
+  background: var(--bon-papier);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 4px 14px rgba(42, 30, 22, .07);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.zusagen .zusage:hover {
+  transform: translateX(6px);
+  box-shadow: 0 12px 34px rgba(42, 30, 22, .14);
+}
+.zusage:hover .zusage__haken { transform: scale(1.12); box-shadow: 0 6px 16px rgba(124, 154, 85, .4); }
+
+.zusage__haken {
+  width: 26px; height: 26px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pistazie);
+  display: grid;
+  place-items: center;
+  margin-top: .15rem;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.zusage__haken svg { width: 14px; height: 14px; }
+.zusage__haken path { stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.zusage p { margin: 0; color: var(--espresso-70); max-width: none; }
+.zusage b { color: var(--espresso); }
+
+.zusagen__quelle {
+  margin-top: .6rem;
+  font-size: .88rem;
+  line-height: 1.55;
+  color: var(--espresso-70);
+  max-width: 60ch;
+}
+.zusagen__quelle a { color: var(--tomate); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Beispielrechnung im Kassenbon */
+.bon {
+  background: var(--bon-papier);
+  color: var(--espresso);
+  padding: clamp(1.6rem, 3.5vw, 2.4rem);
+  box-shadow: 0 16px 50px rgba(42, 30, 22, .18);
+  position: relative;
+  font-variant-numeric: tabular-nums;
+  transform: rotate(1.5deg);
+}
+/* Gezackte Ober- und Unterkante, wie ein abgerissener Bon */
+.bon::before, .bon::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 12px;
+  background:
+    repeating-linear-gradient(135deg, var(--bon-papier) 0 10px, transparent 10px 20px),
+    repeating-linear-gradient(45deg, var(--bon-papier) 0 10px, transparent 10px 20px);
+}
+.bon::before { top: -11px; transform: scaleY(-1); }
+.bon::after { bottom: -11px; }
+
+.bon__kopf {
+  text-align: center;
+  font-weight: 600;
+  font-size: .82rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--espresso-70);
+  padding-bottom: 1rem;
+  border-bottom: 2px dashed rgba(42,30,22,.2);
+}
+.bon__zeile {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: .7rem;
+  border-bottom: 1px dashed rgba(42,30,22,.15);
+}
+.bon__zeile span:last-child { font-weight: 600; white-space: nowrap; }
+.bon__summe {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 2px dashed rgba(42,30,22,.25);
+}
+.bon__summe b { font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; }
+.bon__zahl {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.9rem, 4.2vw, 2.7rem);
+  color: var(--tomate);
+  line-height: 1;
+  white-space: nowrap;
+}
+.bon__fuss { margin-top: 1.2rem; font-family: var(--font-hand); font-size: 1.3rem; text-align: center; color: var(--espresso-70); }
+
+.bon-text p + p { margin-top: 1rem; }
+.bon-text a { color: var(--tomate); text-decoration: underline; text-underline-offset: 3px; }
+/* Zitate */
+.telefon { margin-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid rgba(42, 30, 22, .1); padding-top: clamp(1.8rem, 3vw, 2.2rem); }
+.telefon__titel { color: var(--espresso-70); font-weight: 500; margin-bottom: 1rem; }
+
+.telefonzitate { display: grid; gap: 1rem; }
+@media (min-width: 760px) { .telefonzitate { grid-template-columns: 1fr 1fr; } }
+.zitat {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.3;
+  padding: 1.2rem 1.5rem;
+  background: var(--bon-papier);
+  border-left: 3px solid var(--tomate);
+  border-radius: 0 14px 14px 0;
+  box-shadow: 0 4px 14px rgba(42, 30, 22, .07);
+  transition: transform .3s ease, box-shadow .3s ease, border-left-width .3s ease;
+}
+.telefonzitate .zitat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 38px rgba(42, 30, 22, .15);
+  border-left-width: 6px;
+}
+
+/* Abschlussband über die volle Breite */
+.abschlussband {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  background: var(--espresso);
+  color: var(--creme);
+  border-radius: var(--radius-karte);
+  padding: clamp(1.8rem, 4vw, 2.8rem);
+}
+.abschlussband__gross {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.6vw, 1.85rem);
+  line-height: 1.25;
+  max-width: none;
+}
+.abschlussband__klein {
+  margin-top: 1rem;
+  color: rgba(250, 244, 234, .75);
+  max-width: none;
+}
+.abschlussband__klein span { color: var(--butter); font-weight: 600; }
+
+/* ---------- 18. WEG / ZEITSTRAHL ----------
+   Aufbau wie auf chefshops.de: eine Linie faerbt sich beim
+   Scrollen von oben nach unten, die Punkte zuenden nacheinander,
+   die aktive Station rueckt leicht vor und wird voll sichtbar.
+   Die letzte Station zuendet in Pistazie. */
+
+.ablauf__timeline { position: relative; padding-left: 2.5rem; margin-top: clamp(1rem, 2vw, 1.5rem); }
+
+.ablauf__linie {
+  position: absolute;
+  left: 9px; top: .4rem; bottom: .4rem;
+  width: 3px;
+  background: rgba(250, 244, 234, .15);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.ablauf__fill {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 0;
+  /* Die Linie ist Tomate und kommt auf den letzten zehn Prozent
+     in Pistazie an. Die Hoehe setzt js/main.js. */
+  background: linear-gradient(to bottom, var(--tomate) 0%, var(--tomate) 90%, var(--pistazie) 100%) no-repeat top;
+  border-radius: 3px;
+  transition: height .15s linear;
+}
+.ablauf--static .ablauf__fill { height: 100% !important; }
+
+.ablauf__stationen { display: flex; flex-direction: column; gap: clamp(2.2rem, 5vw, 3.2rem); }
+
+.station { position: relative; }
+.station__punkt {
+  position: absolute;
+  left: calc(-2.5rem + 3px);
+  top: .35rem;
+  width: 17px; height: 17px;
+  border-radius: 50%;
+  background: var(--espresso);
+  border: 2px solid rgba(250, 244, 234, .4);
+  z-index: 2;
+  transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.station.is-lit .station__punkt { background: var(--tomate); border-color: var(--tomate); }
+.station.is-active .station__punkt { animation: punktPuls .6s ease; }
+@keyframes punktPuls {
+  0%   { box-shadow: 0 0 0 0 rgba(232, 80, 58, .5); }
+  100% { box-shadow: 0 0 0 12px rgba(232, 80, 58, 0); }
+}
+
+/* Die letzte Station ist das Ziel: groesserer Puls in Pistazie. */
+.station--ziel.is-lit .station__punkt { background: var(--pistazie); border-color: var(--pistazie); }
+.station--ziel.is-active .station__punkt { animation: punktPulsZiel .7s ease; }
+@keyframes punktPulsZiel {
+  0%   { box-shadow: 0 0 0 0 rgba(124, 154, 85, .55); }
+  100% { box-shadow: 0 0 0 17px rgba(124, 154, 85, 0); }
+}
+
+.station__inhalt {
+  opacity: .35;
+  transform: translateX(0);
+  transition: opacity .4s ease, transform .4s ease;
+}
+.station.is-active .station__inhalt { opacity: 1; transform: translateX(8px); }
+.ablauf--static .station__inhalt { opacity: 1; }
+
+.station__titel {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  line-height: 1.15;
+  color: var(--creme);
+}
+.station__text { margin-top: .5rem; color: rgba(250, 244, 234, .75); max-width: 46ch; font-size: 1rem; line-height: 1.55; }
+.station__extra { margin-top: .9rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+/* Das Mockup schwebt ein, sobald die Station gezuendet hat. */
+.station__mockup {
+  width: min(320px, 80%);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+  opacity: 0;
+  transform: rotate(-3deg) translateY(20px);
+  transition: opacity .6s ease, transform .6s ease;
+  aspect-ratio: 16 / 10;
+}
+.station.is-lit .station__mockup,
+.ablauf--static .station__mockup { opacity: 1; transform: rotate(-3deg) translateY(0); }
+
+/* ---------- 19. FAQ ---------- */
+
+.faq { max-width: 54rem; display: grid; gap: .8rem; }
+.frage {
+  background: var(--bon-papier);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(42,30,22,.07);
+  transition: box-shadow .3s ease;
+}
+.frage.is-offen { box-shadow: var(--schatten-karte); }
+.frage__knopf {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.02rem, 1.9vw, 1.22rem);
+  line-height: 1.25;
+}
+.frage__zeichen {
+  flex: none;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(232, 80, 58, .12);
+  color: var(--tomate);
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  line-height: 1;
+  transition: transform .3s ease, background-color .3s ease;
+}
+.frage.is-offen .frage__zeichen { transform: rotate(45deg); background: var(--tomate); color: #fff; }
+.frage__antwort { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s ease; }
+.frage.is-offen .frage__antwort { grid-template-rows: 1fr; }
+
+/* Auf Geraeten mit Zeiger faechert die Antwort schon beim Zeigen
+   auf, ein Klick ist nicht noetig. Dasselbe gilt bei Tastatur-
+   fokus. Auf Tastgeraeten gibt es kein Hover, dort bleibt der
+   Klick aus js/main.js der Weg. */
+@media (hover: hover) {
+  .frage:hover .frage__antwort,
+  .frage:focus-within .frage__antwort { grid-template-rows: 1fr; }
+  .frage:hover, .frage:focus-within { box-shadow: var(--schatten-karte); }
+  .frage:hover .frage__zeichen,
+  .frage:focus-within .frage__zeichen { transform: rotate(45deg); background: var(--tomate); color: #fff; }
+}
+.frage__antwort > div { overflow: hidden; }
+.frage__antwort p { padding: 0 1.5rem 1.4rem; color: var(--espresso-70); max-width: none; }
+
+/* ---------- 20. ABSCHLUSS ----------
+   Helle Flaeche: links der Satz mit Knopf, rechts das Bild,
+   darunter die vier Merkpunkte als Band. Kein Hintergrundbild
+   mehr, das legte zu viele Ebenen uebereinander. */
+
+.abschluss { background: var(--creme-tief); }
+
+.abschluss__grid { display: grid; gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
+@media (min-width: 900px) { .abschluss__grid { grid-template-columns: 1.15fr .85fr; } }
+
+.abschluss__gross {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  max-width: 22ch;
+}
+.abschluss__gross .ton { color: var(--tomate); }
+.abschluss__text { margin-top: 1.2rem; max-width: 52ch; }
+
+.abschluss__bild {
+  margin: 0;
+  border-radius: var(--radius-karte);
+  background: #B4B2A9;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: var(--schatten-karte);
+}
+.abschluss__bild img { width: 100%; height: 100%; object-fit: cover; }
+
+.abschluss__ps {
+  margin-top: 1.4rem;
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  color: var(--espresso-70);
+  max-width: 46ch;
+}
+
+/* Merkpunkte als Band unter beiden Spalten. Die Trennlinie
+   sitzt dicht unter dem Inhalt darueber, die Punkte stehen
+   deutlich tiefer.
+
+   Wichtig: die Reset-Regel ul[class] setzt padding auf 0 und ist
+   staerker als eine einzelne Klasse. Deshalb steht hier
+   .abschluss davor, sonst frisst der Reset den Abstand. */
+.abschluss .merkliste {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  padding-top: clamp(1.4rem, 2.5vw, 1.8rem);
+  border-top: 1px solid rgba(42, 30, 22, .12);
+}
+@media (min-width: 760px) { .merkliste { grid-template-columns: repeat(2, 1fr); gap: 1rem 2.5rem; } }
+@media (min-width: 1100px) { .merkliste { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; } }
+
+.merkliste li { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: start; color: var(--espresso-70); }
+.merk__haken {
+  width: 24px; height: 24px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pistazie);
+  display: grid;
+  place-items: center;
+  margin-top: .1rem;
+}
+.merk__haken svg { width: 13px; height: 13px; }
+.merk__haken path { stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+/* ---------- 21. FUSSZEILE ---------- */
+
+.fuss { background: var(--espresso); color: rgba(250, 244, 234, .72); padding-block: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid rgba(250,244,234,.12); }
+.fuss__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.fuss__links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.fuss a:hover { color: var(--creme); }
+.fuss__klein { font-size: .88rem; width: 100%; color: rgba(250, 244, 234, .52); }
+
+/* ---------- 22. POP-UP ---------- */
+
+/* Gescrollt wird aussen, nicht im Fenster. Sonst schneidet das
+   Fenster den Sticker ab, der oben herausragt. Der grosszuegige
+   Innenabstand oben schafft ihm Platz. */
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: clamp(2.25rem, 6vw, 3rem) clamp(1rem, 4vw, 2rem);
+  background: rgba(42, 30, 22, .74);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s;
+}
+.popup.is-offen { opacity: 1; visibility: visible; }
+body.popup-offen { overflow: hidden; }
+
+.popup__fenster {
+  position: relative;
+  width: min(100%, 540px);
+  background: var(--bon-papier);
+  border-radius: var(--radius-karte);
+  padding: clamp(1.75rem, 4vw, 2.6rem);
+  box-shadow: 0 30px 80px rgba(42, 30, 22, .5);
+  transform: translateY(18px) scale(.97);
+  transition: transform .3s ease;
+}
+.popup.is-offen .popup__fenster { transform: none; }
+.popup__sticker { position: absolute; top: -.9rem; left: 1.5rem; }
+
+.popup__zu {
+  position: absolute;
+  top: .8rem; right: .8rem;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(42, 30, 22, .08);
+  color: var(--espresso);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.popup__zu:hover { background: rgba(42, 30, 22, .16); }
+
+.popup__titel { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.45rem, 3.4vw, 1.95rem); line-height: 1.12; margin-top: .6rem; }
+.popup__sub { margin-top: .75rem; color: var(--espresso-70); }
+
+.feld { display: grid; gap: .35rem; margin-top: 1.05rem; }
+.feld label { font-weight: 500; font-size: .95rem; }
+.feld input {
+  width: 100%;
+  padding: .85em 1em;
+  border-radius: 12px;
+  border: 1.5px solid rgba(42, 30, 22, .18);
+  background: #fff;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.feld input:focus { border-color: var(--tomate); outline: none; box-shadow: 0 0 0 3px rgba(232,80,58,.15); }
+.feld input::placeholder { color: rgba(42, 30, 22, .35); }
+.feld__fehler { font-size: .85rem; color: var(--tomate); }
+
+.popup .btn-primary { width: 100%; margin-top: 1.6rem; }
+.popup__unter { margin-top: .9rem; text-align: center; font-size: .9rem; color: var(--espresso-70); }
+
+.honigtopf { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; }
+
+/* ---------- 23. VIDEOSEITE ---------- */
+
+.fortschritt {
+  background: var(--espresso);
+  color: var(--creme);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: .9rem 1.25rem;
+  font-weight: 500;
+  font-size: .98rem;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+.fortschritt b { color: var(--butter); font-weight: 600; }
+.fortschritt__punkte { display: inline-flex; gap: .4rem; }
+.fortschritt__punkt { width: 9px; height: 9px; border-radius: 50%; background: rgba(250,244,234,.3); }
+.fortschritt__punkt--aktiv { background: var(--tomate); }
+.fortschritt__punkt--fertig { background: var(--pistazie); }
+
+.videobuehne {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  border-radius: var(--radius-karte);
+  overflow: hidden;
+  box-shadow: 0 26px 80px rgba(42, 30, 22, .3);
+  background: var(--espresso);
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 2rem;
+  color: rgba(250, 244, 234, .75);
+  position: relative;
+}
+.videobuehne iframe, .videobuehne video { width: 100%; height: 100%; border: 0; }
+
+.entwurf {
+  background: var(--bon-papier);
+  border-radius: var(--radius-karte);
+  padding: clamp(1.9rem, 4vw, 3rem);
+  box-shadow: var(--schatten-karte);
+  max-width: 50rem;
+  margin-inline: auto;
+  text-align: center;
+  position: relative;
+}
+.entwurf__sticker { position: absolute; top: -.9rem; right: 1.5rem; }
+.entwurf p { margin-inline: auto; }
+.entwurf p + p { margin-top: 1rem; }
+
+.kalender {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  border-radius: var(--radius-karte);
+  overflow: hidden;
+  box-shadow: var(--schatten-karte);
+  background: var(--bon-papier);
+  min-height: 700px;
+}
+.nachbuchung { margin-top: clamp(2rem, 4vw, 3rem); text-align: center; max-width: 44rem; margin-inline: auto; }
+.nachbuchung a { color: var(--tomate); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 24. EINBLENDEN BEIM SCROLLEN ---------- */
+
+.auf { opacity: 0; transform: translateY(26px); transition: opacity .65s ease, transform .65s ease; }
+.auf.is-da { opacity: 1; transform: none; }
+.auf--1 { transition-delay: .07s; }
+.auf--2 { transition-delay: .15s; }
+.auf--3 { transition-delay: .23s; }
+.auf--4 { transition-delay: .31s; }
+.auf--5 { transition-delay: .39s; }
+
+/* ---------- 25. REDUZIERTE BEWEGUNG ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .auf, .ein { opacity: 1; transform: none; }
+  .marker { background-size: 100% 100%; }
+}
