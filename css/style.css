@@ -622,7 +622,23 @@ em { font-style: italic; }
   width: max-content;
   animation: zettelLauf 60s linear infinite;
 }
-.zettelband:hover .zettelband__lauf { animation-play-state: paused; }
+
+/* Angehalten wird nur dort, wo es einen Zeiger gibt. Auf dem
+   Telefon bleibt eine Beruehrung sonst als Hover haengen und das
+   Band stockt mitten im Lauf. */
+@media (hover: hover) {
+  .zettelband:hover .zettelband__lauf { animation-play-state: paused; }
+}
+
+/* Auf schmalen Schirmen laeuft das Band deutlich langsamer, weil
+   dort nur ein bis zwei Zettel gleichzeitig im Bild sind und man
+   sonst keine Zeit zum Lesen hat. */
+@media (max-width: 760px) {
+  .zettelband__lauf { animation-duration: 150s; }
+}
+@media (max-width: 480px) {
+  .zettelband__lauf { animation-duration: 190s; }
+}
 @keyframes zettelLauf {
   from { transform: translateX(0); }
   /* Die halbe Breite entspricht genau einem Durchgang, weil die
@@ -1059,6 +1075,14 @@ em { font-style: italic; }
 }
 .unterschied li:hover { transform: translateY(-4px); background: rgba(250, 244, 234, .11); }
 .unterschied li:hover .punkt { background: var(--butter); transform: scale(1.25); }
+/* Auf schmalen Schirmen stehen die Punkte buendig mit der
+   Ueberschrift und dem Fliesstext darueber, ohne eigene Flaeche
+   und ohne zusaetzliche Einrueckung. */
+@media (max-width: 760px) {
+  .unterschied li { background: transparent; padding: 0; }
+  .unterschied li:hover { transform: none; background: transparent; }
+}
+
 .unterschied p { margin: 0; max-width: none; color: rgba(250, 244, 234, .8); }
 .unterschied b { color: var(--creme); }
 .unterschied .punkt { background: var(--tomate); transition: background-color .3s ease, transform .3s ease; }
