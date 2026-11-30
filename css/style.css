@@ -504,11 +504,11 @@ em { font-style: italic; }
 
 .polaroid {
   background: #fff;
-  padding: .8rem .8rem 1.4rem;
+  padding: .9rem .9rem 1.6rem;
   border-radius: 4px;
   box-shadow: 0 18px 44px rgba(0,0,0,.3);
   transform: rotate(-2.5deg);
-  max-width: 300px;
+  max-width: 380px;
 }
 .polaroid img { width: 100%; border-radius: 2px; aspect-ratio: 3/4; object-fit: cover; }
 .polaroid figcaption {
