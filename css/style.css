@@ -1615,7 +1615,62 @@ body.popup-offen { overflow: hidden; }
 .nachbuchung { margin-top: clamp(2rem, 4vw, 3rem); text-align: center; max-width: 44rem; margin-inline: auto; }
 .nachbuchung a { color: var(--tomate); text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---------- 24. EINBLENDEN BEIM SCROLLEN ---------- */
+/* ---------- 24. DANKE-SEITE ----------
+   Eine Karte mittig: gruener Haken, Bestaetigung, Hinweis. Kein
+   CTA, der Funnel ist an dieser Stelle zu Ende. */
+
+.danke { background: var(--creme-tief); }
+
+.danke__karte {
+  position: relative;
+  max-width: 44rem;
+  margin-inline: auto;
+  text-align: center;
+  background: var(--bon-papier);
+  border-radius: var(--radius-karte);
+  padding: clamp(2.5rem, 5vw, 3.5rem) clamp(1.75rem, 4vw, 3rem);
+  box-shadow: var(--schatten-karte);
+}
+.danke__sticker { position: absolute; top: -.9rem; right: 1.5rem; }
+
+.danke__haken {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--pistazie);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 10px 28px rgba(124, 154, 85, .4);
+  animation: hakenRein .5s cubic-bezier(.2, .8, .3, 1) both;
+}
+.danke__haken svg { width: 30px; height: 30px; }
+.danke__haken path { stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+@keyframes hakenRein {
+  from { opacity: 0; transform: scale(.6); }
+  to   { opacity: 1; transform: none; }
+}
+
+.danke h1 { font-size: clamp(1.9rem, 4.4vw, 3rem); }
+.danke__text { margin: 1.2rem auto 0; max-width: 46ch; }
+.danke__text a { color: var(--tomate); text-decoration: underline; text-underline-offset: 3px; }
+.danke__hinweis {
+  margin: 1.6rem auto 0;
+  max-width: 46ch;
+  font-size: .9rem;
+  color: var(--espresso-70);
+}
+
+.danke__weiter { max-width: 44rem; margin: clamp(2.5rem, 5vw, 3.5rem) auto 0; }
+.danke__weiter-titel {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 1.2rem;
+}
+.danke .danke__liste { display: grid; gap: 1rem; list-style: none; padding: 0; }
+.danke__liste li { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; color: var(--espresso-70); }
+
+/* ---------- 25. EINBLENDEN BEIM SCROLLEN ---------- */
 
 .auf { opacity: 0; transform: translateY(26px); transition: opacity .65s ease, transform .65s ease; }
 .auf.is-da { opacity: 1; transform: none; }
@@ -1625,7 +1680,7 @@ body.popup-offen { overflow: hidden; }
 .auf--4 { transition-delay: .31s; }
 .auf--5 { transition-delay: .39s; }
 
-/* ---------- 25. REDUZIERTE BEWEGUNG ---------- */
+/* ---------- 26. REDUZIERTE BEWEGUNG ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
