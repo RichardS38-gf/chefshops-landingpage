@@ -254,8 +254,13 @@
       <div class="vorstell__buehne">
         <div class="container vorstell__grid">
 
+          <!-- Zwei Zuschnitte: hochkant fuer breite Schirme, quer
+               fuer das Telefon, wo der Rahmen flach ist. -->
           <figure class="vorstell__bild">
-            <img src="assets/img/wirt-abend.webp" alt="Gastronom am Abend hinter seinem Tresen, der auf die Bestellungen schaut">
+            <picture>
+              <source media="(max-width: 899px)" srcset="assets/img/wirt-abend-quer.webp">
+              <img src="assets/img/wirt-abend.webp" alt="Gastronom am Abend hinter seinem Tresen, der auf die Bestellungen schaut">
+            </picture>
           </figure>
 
           <div class="vorstell__inhalt">
