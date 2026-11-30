@@ -596,50 +596,61 @@ em { font-style: italic; }
 .schritt p { color: rgba(250, 244, 234, .78); margin: 0; max-width: 34ch; margin-inline: auto; }
 @media (max-width: 819px) { .schritt p { margin-inline: 0; } }
 
-/* ---------- 13. GEDANKEN (Kartenstapel beim Scrollen) ----------
-   Links der Text, rechts die Karten. Jede Karte klebt beim
-   Scrollen ein Stueck tiefer als die davor, dadurch legt sich
-   die naechste darueber und die Oberkanten bleiben sichtbar.
-   Die leichte Drehung macht den Stapel lebendig. */
+/* ---------- 13. GEDANKEN (durchlaufendes Zettelband) ----------
+   Oben der Text, darunter ein Band mit den Zetteln, das endlos
+   von rechts nach links laeuft. Die Liste steht zweimal im
+   Markup, deshalb genuegt eine Verschiebung um die halbe Breite
+   fuer einen nahtlosen Durchlauf. */
 
-.pinnwand { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
-@media (min-width: 940px) { .pinnwand { grid-template-columns: 1fr 1fr; } }
-
-/* Der Textblock bekommt eine bildschirmhohe, klebende Spalte und
-   steht darin mittig. Das ist das verlaessliche Muster: die
-   Spalte klebt von der ersten Zeile an, der Text sitzt immer auf
-   halber Hoehe. Ein zentriertes Rasterelement waere hier falsch,
-   weil es auch die Kartenspalte verschieben wuerde. */
-@media (min-width: 940px) {
-  .pinnwand__text {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-}
+.pinnwand__text { max-width: 44rem; }
 .pinnwand__text h2 { margin-bottom: 1.5rem; }
 .pinnwand__fazit { max-width: 38ch; }
 .pinnwand__fazit + .pinnwand__fazit { margin-top: 1rem; }
 
-.stapel { display: grid; gap: 0; }
+.zettelband {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  overflow: hidden;
+  /* Die Zettel sind gedreht und haben Schatten, deshalb oben und
+     unten etwas Luft, sonst werden die Ecken abgeschnitten. */
+  padding-block: 1.6rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.zettelband__lauf {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  animation: zettelLauf 60s linear infinite;
+}
+.zettelband:hover .zettelband__lauf { animation-play-state: paused; }
+@keyframes zettelLauf {
+  from { transform: translateX(0); }
+  /* Die halbe Breite entspricht genau einem Durchgang, weil die
+     Zettel doppelt im Markup stehen. Die halbe Luecke gleicht
+     den Abstand am Uebergang aus. */
+  to   { transform: translateX(calc(-50% - .75rem)); }
+}
 
-/* Die Karten sehen aus wie Bonpapier: gezackte Kanten oben und
-   unten, gestrichelte Trennlinie, handgeschriebener Text. */
 .gedanke {
   position: relative;
+  flex: 0 0 clamp(17rem, 23vw, 20rem);
   background: var(--bon-papier);
-  padding: clamp(1.7rem, 3vw, 2.2rem);
-  box-shadow: 0 12px 38px rgba(42, 30, 22, .18);
+  padding: clamp(1.4rem, 2.4vw, 1.8rem);
+  box-shadow: 0 10px 30px rgba(42, 30, 22, .15);
   font-family: var(--font-hand);
-  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-size: 1.4rem;
   line-height: 1.3;
   color: var(--espresso);
 }
 .gedanke p { max-width: none; margin: 0; }
 
+/* Jeder Zettel haengt etwas anders. */
+.gedanke:nth-child(4n+1) { transform: rotate(-1.4deg); }
+.gedanke:nth-child(4n+2) { transform: rotate(1.1deg); }
+.gedanke:nth-child(4n+3) { transform: rotate(-.7deg); }
+.gedanke:nth-child(4n+4) { transform: rotate(1.6deg); }
+
+/* Gezackte Kanten wie beim Bonpapier */
 .gedanke::before, .gedanke::after {
   content: "";
   position: absolute;
@@ -667,40 +678,11 @@ em { font-style: italic; }
 }
 .gedanke p + p { border-top: 0; padding-top: 0; }
 
-@media (min-width: 940px) {
-  /* Der Abstand zwischen den Karten kommt aus der Rasterluecke,
-     NICHT aus margin-bottom. Grund: ein klebendes Element loest
-     sich, sobald sein eigener unterer Aussenabstand den Container
-     erreicht. Mit margin-bottom haetten die vorderen Karten
-     frueher losgelassen als die letzte und waeren nach oben
-     weggeschoben worden, waehrend die letzte noch hereinkam.
-     Eine Rasterluecke zaehlt dort nicht mit, also loesen sich
-     alle Karten erst gemeinsam am Ende. */
-  .stapel {
-    gap: 48vh;
-    padding-top: 30vh;
-    padding-bottom: 60vh;
-  }
-
-  .gedanke { position: sticky; margin-bottom: 0; }
-
-  /* Alle halten auf halber Hoehe an, jede 15 px tiefer als die
-     vorige, und stehen eine Stufe hoeher im Stapel. */
-  .gedanke:nth-child(1) { top: calc(50vh - 8rem);        z-index: 1; transform: rotate(-1.6deg); }
-  .gedanke:nth-child(2) { top: calc(50vh - 8rem + 15px); z-index: 2; transform: rotate(1.2deg); }
-  .gedanke:nth-child(3) { top: calc(50vh - 8rem + 30px); z-index: 3; transform: rotate(-.8deg); }
-  .gedanke:nth-child(4) { top: calc(50vh - 8rem + 45px); z-index: 4; transform: rotate(1.7deg); }
-  .gedanke:nth-child(5) { top: calc(50vh - 8rem + 60px); z-index: 5; transform: rotate(-1.2deg); }
-  .gedanke:nth-child(6) { top: calc(50vh - 8rem + 75px); z-index: 6; transform: rotate(.9deg); }
-  .gedanke:nth-child(7) { top: calc(50vh - 8rem + 90px); z-index: 7; transform: rotate(-1.9deg); }
-}
-
-/* Auf schmalen Schirmen kein Stapel: dort stehen die Karten
-   schlicht untereinander, sonst bleibt nichts lesbar. */
-@media (max-width: 939px) {
-  .stapel { gap: 1.2rem; }
-  .gedanke:nth-child(odd) { transform: rotate(-1.2deg); }
-  .gedanke:nth-child(even) { transform: rotate(1.2deg); }
+/* Bei reduzierter Bewegung steht das Band still und wird
+   stattdessen seitlich scrollbar. */
+@media (prefers-reduced-motion: reduce) {
+  .zettelband { overflow-x: auto; }
+  .zettelband__lauf { animation: none; }
 }
 
 /* ---------- 14. STELL DIR VOR (festgehaltene Sektion) ----------
@@ -841,7 +823,10 @@ em { font-style: italic; }
 .spalte__titel { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; margin-bottom: 1.2rem; }
 .spalte--vorher .spalte__titel { color: var(--espresso-70); }
 .spalte--nachher .spalte__titel { color: var(--pistazie); }
-.spalte ul { display: grid; gap: .95rem; }
+/* Die Listen in den Spalten tragen keine Klasse, deshalb greift
+   der Reset ul[class] nicht und der Browser zeichnet zusaetzlich
+   seinen eigenen Punkt neben Strich und Haken. Hier abschalten. */
+.spalte ul { display: grid; gap: .95rem; list-style: none; padding: 0; margin: 0; }
 .spalte li { position: relative; padding-left: 1.9rem; color: var(--espresso-70); }
 .spalte--vorher li::before {
   content: "";

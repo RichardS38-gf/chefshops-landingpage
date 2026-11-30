@@ -164,49 +164,79 @@
        Die sieben Saetze als Zettel an der Pinnwand, daneben das
        Polaroid vom Wirt.
        ============================================================ -->
-  <section class="sektion">
+  <section class="sektion pinnwand-sektion">
     <div class="container">
+      <div class="pinnwand__text">
+        <h2>Erkennst du dich in einem dieser Gedanken wieder?</h2>
+        <p class="fliess pinnwand__fazit">Wenn du dich hier wiedererkennst, dann geht es nicht um ein paar Prozent.</p>
+        <p class="fliess pinnwand__fazit">Es geht darum, <span class="marker">wer in deinem Laden das Sagen hat</span>. Und genau das holen wir dir zurück.</p>
+      </div>
+    </div>
 
-      <div class="pinnwand">
+    <!-- Die Zettel laufen endlos von rechts nach links. Die Liste
+         steht zweimal im Markup, damit der Wechsel am Ende nicht
+         auffaellt. Die Ueberschriften sind nicht im Textdokument,
+         sie sind als Schlagworte zum schnellen Lesen ergaenzt. -->
+    <div class="zettelband">
+      <div class="zettelband__lauf">
 
-        <div class="pinnwand__text">
-          <h2>Erkennst du dich in einem dieser Gedanken wieder?</h2>
-          <p class="fliess pinnwand__fazit">Wenn du dich hier wiedererkennst, dann geht es nicht um ein paar Prozent.</p>
-          <p class="fliess pinnwand__fazit">Es geht darum, <span class="marker">wer in deinem Laden das Sagen hat</span>. Und genau das holen wir dir zurück.</p>
-        </div>
+        <blockquote class="gedanke">
+          <p class="gedanke__kopf">Der Batzen am Monatsende</p>
+          <p>Ich stehe von morgens bis nachts in der Küche, und am Monatsende geht ein dicker Batzen an Lieferando.</p>
+        </blockquote>
+        <blockquote class="gedanke">
+          <p class="gedanke__kopf">Provision für den Stammgast</p>
+          <p>Mein Stammgast bestellt jeden Freitag bei mir. Und jeden Freitag zahle ich wieder Provision für ihn.</p>
+        </blockquote>
+        <blockquote class="gedanke">
+          <p class="gedanke__kopf">Die Daten hat die Plattform</p>
+          <p>Ich kenne meine eigenen Kunden nicht mal. Die Daten hat die Plattform, nicht ich.</p>
+        </blockquote>
+        <blockquote class="gedanke">
+          <p class="gedanke__kopf">Ärger bei mir, Geld bei denen</p>
+          <p>Wenn etwas schiefgeht, meckern die Gäste bei mir. Mitverdienen tut aber Lieferando.</p>
+        </blockquote>
+        <blockquote class="gedanke">
+          <p class="gedanke__kopf">Raus wäre zu riskant</p>
+          <p>Ich würde ja gern raus. Aber ohne Lieferando bricht mir ein großer Teil vom Umsatz weg.</p>
+        </blockquote>
+        <blockquote class="gedanke">
+          <p class="gedanke__kopf">Keine Zeit für Technik</p>
+          <p>Ich habe keine Zeit, mich auch noch um Website, Technik und Werbung zu kümmern.</p>
+        </blockquote>
+        <blockquote class="gedanke">
+          <p class="gedanke__kopf">Agentur hat nichts gebracht</p>
+          <p>Ich habe schon mal eine Agentur bezahlt. Gebracht hat das gar nichts.</p>
+        </blockquote>
 
-        <!-- Die Ueberschriften sind nicht im Textdokument, sie
-             sind als Schlagworte zum schnellen Lesen ergaenzt. -->
-        <div class="stapel">
-          <blockquote class="gedanke">
-            <p class="gedanke__kopf">Der Batzen am Monatsende</p>
-            <p>Ich stehe von morgens bis nachts in der Küche, und am Monatsende geht ein dicker Batzen an Lieferando.</p>
-          </blockquote>
-          <blockquote class="gedanke">
-            <p class="gedanke__kopf">Provision für den Stammgast</p>
-            <p>Mein Stammgast bestellt jeden Freitag bei mir. Und jeden Freitag zahle ich wieder Provision für ihn.</p>
-          </blockquote>
-          <blockquote class="gedanke">
-            <p class="gedanke__kopf">Die Daten hat die Plattform</p>
-            <p>Ich kenne meine eigenen Kunden nicht mal. Die Daten hat die Plattform, nicht ich.</p>
-          </blockquote>
-          <blockquote class="gedanke">
-            <p class="gedanke__kopf">Ärger bei mir, Geld bei denen</p>
-            <p>Wenn etwas schiefgeht, meckern die Gäste bei mir. Mitverdienen tut aber Lieferando.</p>
-          </blockquote>
-          <blockquote class="gedanke">
-            <p class="gedanke__kopf">Raus wäre zu riskant</p>
-            <p>Ich würde ja gern raus. Aber ohne Lieferando bricht mir ein großer Teil vom Umsatz weg.</p>
-          </blockquote>
-          <blockquote class="gedanke">
-            <p class="gedanke__kopf">Keine Zeit für Technik</p>
-            <p>Ich habe keine Zeit, mich auch noch um Website, Technik und Werbung zu kümmern.</p>
-          </blockquote>
-          <blockquote class="gedanke">
-            <p class="gedanke__kopf">Agentur hat nichts gebracht</p>
-            <p>Ich habe schon mal eine Agentur bezahlt. Gebracht hat das gar nichts.</p>
-          </blockquote>
-        </div>
+        <blockquote class="gedanke" aria-hidden="true">
+          <p class="gedanke__kopf">Der Batzen am Monatsende</p>
+          <p>Ich stehe von morgens bis nachts in der Küche, und am Monatsende geht ein dicker Batzen an Lieferando.</p>
+        </blockquote>
+        <blockquote class="gedanke" aria-hidden="true">
+          <p class="gedanke__kopf">Provision für den Stammgast</p>
+          <p>Mein Stammgast bestellt jeden Freitag bei mir. Und jeden Freitag zahle ich wieder Provision für ihn.</p>
+        </blockquote>
+        <blockquote class="gedanke" aria-hidden="true">
+          <p class="gedanke__kopf">Die Daten hat die Plattform</p>
+          <p>Ich kenne meine eigenen Kunden nicht mal. Die Daten hat die Plattform, nicht ich.</p>
+        </blockquote>
+        <blockquote class="gedanke" aria-hidden="true">
+          <p class="gedanke__kopf">Ärger bei mir, Geld bei denen</p>
+          <p>Wenn etwas schiefgeht, meckern die Gäste bei mir. Mitverdienen tut aber Lieferando.</p>
+        </blockquote>
+        <blockquote class="gedanke" aria-hidden="true">
+          <p class="gedanke__kopf">Raus wäre zu riskant</p>
+          <p>Ich würde ja gern raus. Aber ohne Lieferando bricht mir ein großer Teil vom Umsatz weg.</p>
+        </blockquote>
+        <blockquote class="gedanke" aria-hidden="true">
+          <p class="gedanke__kopf">Keine Zeit für Technik</p>
+          <p>Ich habe keine Zeit, mich auch noch um Website, Technik und Werbung zu kümmern.</p>
+        </blockquote>
+        <blockquote class="gedanke" aria-hidden="true">
+          <p class="gedanke__kopf">Agentur hat nichts gebracht</p>
+          <p>Ich habe schon mal eine Agentur bezahlt. Gebracht hat das gar nichts.</p>
+        </blockquote>
 
       </div>
     </div>
