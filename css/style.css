@@ -1030,8 +1030,10 @@ em { font-style: italic; }
 .wir { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
 @media (min-width: 940px) { .wir { grid-template-columns: 1fr .85fr; } }
 .wir__text p + p { margin-top: 1.1rem; }
-/* Die Absaetze laufen so breit wie der Text im Kopfblock, damit
-   die Spalte einen durchgehenden Satzspiegel hat. */
+/* Die Zwischenueberschrift bekommt Luft nach oben, weil darueber
+   jetzt der Einstiegsabsatz steht. */
+.wir__zwischen { margin-top: 2.2rem; margin-bottom: 1rem; }
+/* Alle Absaetze der Spalte haben denselben Satzspiegel. */
 .wir__text .fliess { max-width: 48rem; }
 
 /* Hervorhebungen: auf der dunklen Flaeche reicht Fettung allein
@@ -1039,7 +1041,9 @@ em { font-style: italic; }
    sich klar ab, ohne mit dem Tomatenrot der Akzente zu
    konkurrieren. */
 .wir__text b { color: var(--butter); font-weight: 700; }
-.wir__bild { display: flex; justify-content: center; }
+/* Das Polaroid sitzt oben buendig mit dem ersten Absatz, nicht
+   mittig in der Spalte. */
+.wir__bild { display: flex; justify-content: center; align-self: start; }
 
 .unterschied {
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
