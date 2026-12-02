@@ -4,6 +4,14 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="x-apple-disable-message-reformatting" />
+<!-- Sagt dem Mailprogramm, dass diese Mail fuer helle
+     Darstellung gemacht ist. Ohne das dreht Outlook im dunklen
+     Modus alle Farben um und die Karte wird braun. -->
+<meta name="color-scheme" content="light" />
+<meta name="supported-color-schemes" content="light" />
+<style type="text/css">
+  :root { color-scheme: light; supported-color-schemes: light; }
+</style>
 <title>Dein Video ist da</title>
 <!--
   E-MAIL 1 — sofort nach der Eintragung
@@ -20,14 +28,14 @@
   Variable: {{vorname}}
 -->
 </head>
-<body style="margin:0; padding:0; background-color:#F1E7D6; -webkit-font-smoothing:antialiased;">
+<body style="margin:0; padding:0; background-color:#F1E7D6; -webkit-font-smoothing:antialiased;" bgcolor="#F1E7D6">
 
 <!-- Vorschauzeile im Posteingang, in der Mail selbst unsichtbar -->
 <div style="display:none; font-size:1px; color:#F1E7D6; line-height:1px; max-height:0; max-width:0; opacity:0; overflow:hidden;">
   Dein Weg zu eigenen Gästen, ohne Provision. Rund 9 Minuten.
 </div>
 
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F1E7D6;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F1E7D6;" bgcolor="#F1E7D6">
 <tr>
 <td align="center" style="padding:36px 16px;">
 
@@ -53,7 +61,7 @@
 
     <!-- Karte -->
     <tr>
-      <td style="background-color:#FFFDF7; border-radius:18px;">
+      <td style="background-color:#FFFDF7; border-radius:18px;" bgcolor="#FFFDF7">
 
         <!-- roter Streifen als Abschluss nach oben -->
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -78,12 +86,16 @@
           </tr>
 
           <tr>
+            <!-- Der Innenabstand sitzt an der Zelle, nicht am
+                 Link: Outlook rechnet mit der Word-Engine und
+                 ignoriert padding an einem a-Element. Sonst
+                 klebt der Text im roten Kasten. -->
             <td align="left" style="padding:0 40px 30px 40px;">
               <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td style="background-color:#E8503A; border-radius:999px;">
+                  <td align="center" bgcolor="#E8503A" style="background-color:#E8503A; border-radius:999px; padding:16px 32px;">
                     <a href="https://restaurant.chefshops.de/video.html"
-                       style="display:inline-block; padding:16px 32px; font-family:Arial,Helvetica,sans-serif; font-size:16px; font-weight:bold; color:#ffffff; text-decoration:none;">
+                       style="font-family:Arial,Helvetica,sans-serif; font-size:16px; font-weight:bold; color:#ffffff; text-decoration:none; display:inline-block;">
                       Video jetzt ansehen
                     </a>
                   </td>
@@ -101,7 +113,7 @@
           <!-- Worum es geht, als abgesetzter Block -->
           <tr>
             <td style="padding:6px 40px 0 40px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F1E7D6; border-radius:12px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F1E7D6; border-radius:12px;" bgcolor="#F1E7D6">
                 <tr>
                   <td style="padding:20px 22px; font-family:Arial,Helvetica,sans-serif; font-size:16px; line-height:1.6; color:#2A1E16;">
                     <span style="font-weight:bold;">Darum geht es:</span> Ich zeige dir, wie du für dein Restaurant einen eigenen Onlineshop mit eigenen Gästen aufbaust, ohne bei jeder Bestellung Provision abzugeben. Lieferando musst du dafür nicht kündigen.
