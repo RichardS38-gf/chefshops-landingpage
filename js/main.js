@@ -441,14 +441,11 @@
       var knopf = form.querySelector('button[type="submit"]');
       if (knopf !== null) { knopf.disabled = true; knopf.textContent = 'Einen Moment …'; }
 
-      /* HIER kommt der Versand hin, sobald das Ziel feststeht.
-         Die Hauptseite nutzt Web3Forms: ein access_key im
-         Formular, Versand per fetch an form.action, danach erst
-         weiterleiten.
-
-         Solange nichts versendet wird, geht es direkt weiter zur
-         Videoseite, damit der Ablauf durchklickbar ist. */
-      window.location.href = 'video.html';
+      /* HIER kommt spaeter der Versand an Resend hin: erst den
+         Kontakt anlegen und E-Mail 1 ausloesen, dann
+         weiterleiten. Bis dahin geht es direkt weiter, damit der
+         Ablauf vollstaendig durchklickbar ist. */
+      window.location.assign('/video.html');
     });
   }
 
