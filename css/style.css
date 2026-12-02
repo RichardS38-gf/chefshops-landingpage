@@ -1545,6 +1545,9 @@ body.popup-offen { overflow: hidden; }
 .feld__fehler { font-size: .85rem; color: var(--tomate); }
 
 .popup .btn-primary { width: 100%; margin-top: 1.6rem; }
+/* Meldung, wenn der Versand scheitert. Steht nur da, wenn das
+   Skript sie fuellt. */
+.popup__gesamtfehler { margin-top: .9rem; text-align: center; line-height: 1.45; }
 .popup__unter { margin-top: .9rem; text-align: center; font-size: .9rem; color: var(--espresso-70); }
 
 .honigtopf { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; }

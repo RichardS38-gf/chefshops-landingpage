@@ -439,13 +439,40 @@
       }
 
       var knopf = form.querySelector('button[type="submit"]');
+      var knopftext = knopf !== null ? knopf.textContent : '';
       if (knopf !== null) { knopf.disabled = true; knopf.textContent = 'Einen Moment …'; }
 
-      /* HIER kommt spaeter der Versand an Resend hin: erst den
-         Kontakt anlegen und E-Mail 1 ausloesen, dann
-         weiterleiten. Bis dahin geht es direkt weiter, damit der
-         Ablauf vollstaendig durchklickbar ist. */
-      window.location.assign('/video.html');
+      var meldung = form.querySelector('[data-fehler="gesamt"]');
+      if (meldung !== null) meldung.textContent = '';
+
+      /* Die Daten gehen an die Serverfunktion. Die legt den
+         Kontakt bei Resend an und startet die Sequenz. Der
+         Schluessel bleibt dabei auf dem Server. */
+      fetch('/api/eintragen', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          vorname: form.elements['vorname'].value.trim(),
+          email: form.elements['email'].value.trim(),
+          telefon: form.elements['telefon'].value.trim(),
+          restaurant: form.elements['restaurant'].value.trim(),
+          botcheck: form.elements['botcheck'] ? form.elements['botcheck'].checked : false
+        })
+      })
+        .then(function (antwort) {
+          if (!antwort.ok) throw new Error('Status ' + antwort.status);
+          window.location.assign('/video.html');
+        })
+        .catch(function (f) {
+          /* Geht der Versand schief, bleibt das Fenster offen und
+             sagt es. Niemand soll glauben, er sei eingetragen,
+             wenn er es nicht ist. */
+          console.error(f);
+          if (knopf !== null) { knopf.disabled = false; knopf.textContent = knopftext; }
+          if (meldung !== null) {
+            meldung.textContent = 'Das hat gerade nicht geklappt. Bitte versuch es noch einmal oder schreib uns an hallo@chefshops.de.';
+          }
+        });
     });
   }
 

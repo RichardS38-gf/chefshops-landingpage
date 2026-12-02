@@ -1,0 +1,10 @@
+{
+  "name": "chefshops-landingpage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Landingpage fuer Chefshops. Die Seite selbst ist reines HTML, dieses Paket gibt es nur fuer die Serverfunktion unter /api.",
+  "dependencies": {
+    "resend": "^6.1.2"
+  }
+}
