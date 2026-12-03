@@ -19,7 +19,8 @@
      RESEND_API_KEY       Schluessel aus dem Resend-Dashboard
      ABSENDER             z. B. Florian von Chefshops
                           <hallo@chefshops.de>
-     BENACHRICHTIGUNG_AN  Adresse fuer die interne Meldung
+     BENACHRICHTIGUNG_AN  Adressen fuer die interne Meldung,
+                          mehrere durch Komma getrennt
    ============================================================ */
 
 import { Resend } from 'resend';
@@ -33,6 +34,16 @@ function pruefeAntwort(ergebnis, was) {
     throw new Error(was + ': ' + JSON.stringify(ergebnis.error));
   }
   return ergebnis ? ergebnis.data : null;
+}
+
+/* Die Empfaenger der internen Meldung stehen als eine Variable
+   in Vercel, mehrere durch Komma getrennt. So lassen sich
+   Adressen dort ergaenzen, ohne den Code zu aendern. */
+function empfaenger() {
+  return String(process.env.BENACHRICHTIGUNG_AN || '')
+    .split(',')
+    .map(function (a) { return a.trim(); })
+    .filter(Boolean);
 }
 
 export default async function handler(req, res) {
@@ -107,7 +118,7 @@ export default async function handler(req, res) {
     try {
       await resend.emails.send({
         from: process.env.ABSENDER,
-        to: [process.env.BENACHRICHTIGUNG_AN],
+        to: empfaenger(),
         subject: 'Neue Eintragung: ' + laden,
         text: [
           'Neue Eintragung über die Landingpage',
