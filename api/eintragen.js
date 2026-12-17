@@ -21,6 +21,12 @@
                           <hallo@chefshops.de>
      BENACHRICHTIGUNG_AN  Adressen fuer die interne Meldung,
                           mehrere durch Komma getrennt
+     CRM_EINGANG_URL      optional: https://crm.chefshops.de/api/eingang
+     CRM_EINGANG_KEY      optional: Schluessel fuer das Chefshops-CRM
+
+   Zusaetzlich (parallel zu Resend) geht jede Eintragung als
+   Funnel-Lead ins Chefshops-CRM. Fehlt die Variable oder ist das
+   CRM nicht erreichbar, laeuft alles andere unveraendert weiter.
    ============================================================ */
 
 import { Resend } from 'resend';
@@ -44,6 +50,40 @@ function empfaenger() {
     .split(',')
     .map(function (a) { return a.trim(); })
     .filter(Boolean);
+}
+
+/* Eintragung zusaetzlich ans Chefshops-CRM melden. Darf nie den
+   Ablauf stoeren: kurze Wartezeit, Fehler landen nur im Log. */
+async function anCrm(daten, req) {
+  if (!process.env.CRM_EINGANG_URL || !process.env.CRM_EINGANG_KEY) return;
+  const ctrl = new AbortController();
+  const timer = setTimeout(function () { ctrl.abort(); }, 5000);
+  try {
+    const r = await fetch(process.env.CRM_EINGANG_URL, {
+      method: 'POST',
+      signal: ctrl.signal,
+      headers: { Authorization: 'Bearer ' + process.env.CRM_EINGANG_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        quelle: 'restaurant',
+        formular: 'Landingpage Eintragung',
+        seite: 'https://restaurant.chefshops.de/',
+        ip: String(req.headers['x-forwarded-for'] || '').split(',')[0].trim(),
+        user_agent: String(req.headers['user-agent'] || ''),
+        vorname: daten.vorname,
+        email: daten.email,
+        telefon: daten.telefon,
+        restaurant: daten.restaurant,
+        einwilligungen: [
+          { art: 'anfrage', erteilt: true, text: 'Eintragung im Formular auf restaurant.chefshops.de (Vorname, E-Mail, Telefon, Restaurant), um Informationen und die E-Mail-Serie zu erhalten.' }
+        ]
+      })
+    });
+    if (!r.ok) console.error('CRM', r.status, await r.text());
+  } catch (fehler) {
+    console.error('CRM nicht erreichbar:', fehler.message);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export default async function handler(req, res) {
@@ -134,6 +174,9 @@ export default async function handler(req, res) {
     } catch (fehler) {
       console.error('Benachrichtigung fehlgeschlagen:', fehler.message);
     }
+
+    /* 4. Zusaetzlich ins Chefshops-CRM (Funnel-Lead). */
+    await anCrm({ vorname: name, email: adresse, telefon: nummer, restaurant: laden }, req);
 
     return res.status(200).json({ ok: true });
 
