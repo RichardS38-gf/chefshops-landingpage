@@ -52,6 +52,11 @@ function empfaenger() {
     .filter(Boolean);
 }
 
+/* Wortlaut der freiwilligen Checkbox im Formular (index.html).
+   Wird bei einer Aenderung dort hier mitgeaendert, damit im CRM
+   genau der Text gespeichert ist, dem zugestimmt wurde. */
+const TEXT_WERBUNG = 'Freiwillig: Chefshops darf mich per E-Mail und Telefon über Angebote, Aktionen und Neuigkeiten rund um den eigenen Bestellshop informieren. Ich kann das jederzeit widerrufen, z. B. per Mail an hallo@chefshops.de. Mehr in der Datenschutzerklärung.';
+
 /* Eintragung zusaetzlich ans Chefshops-CRM melden. Darf nie den
    Ablauf stoeren: kurze Wartezeit, Fehler landen nur im Log. */
 async function anCrm(daten, req) {
@@ -74,7 +79,8 @@ async function anCrm(daten, req) {
         telefon: daten.telefon,
         restaurant: daten.restaurant,
         einwilligungen: [
-          { art: 'anfrage', erteilt: true, text: 'Eintragung im Formular auf restaurant.chefshops.de (Vorname, E-Mail, Telefon, Restaurant), um Informationen und die E-Mail-Serie zu erhalten.' }
+          { art: 'anfrage', erteilt: true, text: 'Eintragung im Formular auf restaurant.chefshops.de (Vorname, E-Mail, Telefon, Restaurant), um Informationen und die E-Mail-Serie zu erhalten.' },
+          { art: 'werbung', erteilt: daten.werbung === true, text: TEXT_WERBUNG }
         ]
       })
     });
@@ -92,7 +98,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ fehler: 'Nur POST' });
   }
 
-  const { vorname, email, telefon, restaurant, botcheck } = req.body || {};
+  const { vorname, email, telefon, restaurant, werbung, botcheck } = req.body || {};
 
   /* Honigtopf: nur Bots fuellen dieses Feld aus. Wir antworten
      freundlich, damit der Bot nichts dazulernt. */
@@ -167,6 +173,7 @@ export default async function handler(req, res) {
           'E-Mail:     ' + adresse,
           'Telefon:    ' + nummer,
           'Restaurant: ' + laden,
+          'Werbung ok: ' + (werbung === true ? 'ja' : 'nein'),
           '',
           'Die Sequenz wurde gestartet.'
         ].join('\n')
@@ -176,7 +183,7 @@ export default async function handler(req, res) {
     }
 
     /* 4. Zusaetzlich ins Chefshops-CRM (Funnel-Lead). */
-    await anCrm({ vorname: name, email: adresse, telefon: nummer, restaurant: laden }, req);
+    await anCrm({ vorname: name, email: adresse, telefon: nummer, restaurant: laden, werbung: werbung === true }, req);
 
     return res.status(200).json({ ok: true });
 

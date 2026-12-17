@@ -1548,6 +1548,9 @@ body.popup-offen { overflow: hidden; }
 /* Meldung, wenn der Versand scheitert. Steht nur da, wenn das
    Skript sie fuellt. */
 .popup__gesamtfehler { margin-top: .9rem; text-align: center; line-height: 1.45; }
+.einwilligung { display: flex; gap: .6rem; align-items: flex-start; margin: 1.1rem 0 .2rem; font-size: .8rem; line-height: 1.45; color: var(--espresso-70); cursor: pointer; text-align: left; }
+.einwilligung input { flex: none; width: 1.05rem; height: 1.05rem; margin-top: .1rem; accent-color: var(--tomate); cursor: pointer; }
+.einwilligung a { color: inherit; text-decoration: underline; }
 .popup__unter { margin-top: .9rem; text-align: center; font-size: .9rem; color: var(--espresso-70); }
 
 .honigtopf { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; }

@@ -456,6 +456,7 @@
           email: form.elements['email'].value.trim(),
           telefon: form.elements['telefon'].value.trim(),
           restaurant: form.elements['restaurant'].value.trim(),
+          werbung: form.elements['werbung'] ? form.elements['werbung'].checked : false,
           botcheck: form.elements['botcheck'] ? form.elements['botcheck'].checked : false
         })
       })
